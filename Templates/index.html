@@ -7,9 +7,32 @@
 </head>
 <body>
     <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {{% endfor %}}
+                </div>
+            {{% endif %}}
+        {{% endwith %}}
+
         <div class="quadro-login">
-            <img src="">
+            <img src="statica/uploads/logo-verde.png" alt="Logo">
+
+            <h1>Bem-vindo de volta!</h1>
+
+            <label>E-mail</label>
+            <input id="email" type="email" name="login" required>
+            
+            <label>Senha</label>
+            <input id="senha" type="password" name="senha" required>
+            
+            <button class="entrar" type="submit">Iniciar Sessão</button>
+            
+            <strong>Não tem conta? <a href="{{ url_for('pagina_cadastro') }}" >Cadastre-se</a></strong>
         </div>
+
     </main>
 </body>
 </html>

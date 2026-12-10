@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+
+# DEV CODE
+.devcode/
+venv/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+dist/
+build/
+.expo/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

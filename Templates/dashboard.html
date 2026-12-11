@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Vida Pet</title>
+</head>
+<body>
+    <aside class="menu-lateral">
+        <img src="static/uploads/logo-verde.png" alt="Logo"/>
+        
+        <nav class="navegacao">
+            <a class="pagina-ativa" href="{{ url_for('dashboard') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-inicio.png') }}" alt="Icone casa"/>
+                <p>Início</p>
+            </a>
+
+            <a href="{{ url_for('tutores') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-tutores.png') }}" alt="Icone pessoas"/>
+                <p>Tutores</p>
+            </a>
+
+            <a href="{{ url_for('pets') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-pet.png') }}" alt="Icone pata"/>
+                <p>Pets</p>
+            </a>
+
+            <a href="{{ url_for('agendamentos') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-agendamentos.png') }}" alt="Icone calendario"/>
+                <p>Agendamentos</p>
+            </a>
+
+            <a class="sair-perfil" href="{{ url_for('logout') }}">
+                <img src="{{ url-for('static', filename='uploads/icone-sair.png') }}" alt="Icone sair"/>
+                <p>Sair</p>
+            </a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <img src="{{ url_for('static', filename='uploads/icone-perfil.png') }}" alt="Icone perfil"/>
+            <a href="{{ url_for('perfil') }}">
+                <strong>{{ usuario[0].split()[:2] | join(' ') }}</strong>
+            </a>
+        </header>
+
+        <div class="saudacao-botoes">
+            <h3>Olá, {{ usuario[0].split()[:1] }}</h3>
+
+            <a class="botoes-dash" href="{{ url_for('cadastrar_tutor') }}">+  Tutor</a>
+            <a class="botoes-dash" href="{{ url_for('cadastrar_pet') }}">+  Pet</a>
+            <a class="botoes-dash" href="{{ url_for('cadastrar_agendamento') }}">+  Agendamento</a>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <p>Pets cadastrados</p>
+                <div class="infos">
+                    <img src="{{ url_for('static', filename='uploads/icone-pata-verde.png') }}" alt="Icone pata"/>
+                    <p>{{ total_pets }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <p>Tutores cadastrados</p>
+                <div class="infos">
+                    <img src="{{ url_for('static', filename='uploads/icone-tutores-verde.png') }}" alt="Icone pessoas" />
+                    <p>{{ total_tutores }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <p>Consultas hoje</p>
+                <div class="infos">
+                    <img src="{{ url_for('static', filename='uploads/icone-agendamento-verde.png') }}" alt="Icone calendario"/>
+                    <p>{{ consultas_hoje }}</p>
+                </div>
+            </div>
+        </div>
+
+        <img src="{{ url_for('static', filename='uploads/quatro-dogs.png') }}" alt="Gatos e cachorros"/>
+
+        <div class="resumo-dash">
+            <div class="titulo">
+                <p>Próximos agendamentos</p>
+                <a href="{{ url_for('agendamentos') }}">Ver todos &rarr;</a>
+            </div>
+
+            <div class="linha-separacao"></div>
+
+            {% for agendamento in agendamentos %}
+            <div class="linha-agendamento">
+                <span>{{ agendamento[0] }}</span>
+                <p>{{ agendamento[1] }} - Tutor: {{ agendamento[2] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

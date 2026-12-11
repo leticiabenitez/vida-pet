@@ -12,15 +12,15 @@
                 <div class="flash-messages">
                     {% for category, message in messages %}
                         <div class="flash {{ category }}">{{ message }}</div>
-                    {{% endfor %}}
+                    {% endfor %}
                 </div>
-            {{% endif %}}
-        {{% endwith %}}
+            {% endif %}
+        {% endwith %}
 
         <div class="quadro-login">
-            <img src="statica/uploads/logo-verde.png" alt="Logo">
+            <img src="{{ url_for('static', filename='uploads/logo-verde.png') }}" alt="Logo" />
 
-            <h1>Bem-vindo de volta!</h1>
+            <h2>Bem-vindo de volta!</h2>
 
             <label>E-mail</label>
             <input id="email" type="email" name="login" required>
@@ -30,7 +30,7 @@
             
             <button class="entrar" type="submit">Iniciar Sessão</button>
             
-            <strong>Não tem conta? <a href="{{ url_for('pagina_cadastro') }}" >Cadastre-se</a></strong>
+            <p>Não tem conta? <a href="{{ url_for('pagina_cadastro') }}" >Cadastre-se</a></p>
         </div>
 
     </main>

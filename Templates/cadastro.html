@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastre-se</title>
+</head>
+<body>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <img src="{{ url_for('static', filename='uploads/pet-cadastro.png') }}" alt="Cachorro" />
+
+        <div class="quadro-cadastro">
+            <img src="{{ url_for('static', filename='uploads/logo-verde.png') }}" alt="Logo"/>
+
+            <h2>Faça seu cadastro!</h2>
+
+            <label>Nome completo</label>
+            <input id="nome" type="text" name="nome" required>
+
+            <label>E-mail</label>
+            <input id="email" type="email" name="email" required>
+
+            <label>Senha</label>
+            <input id="senha" type="password" name="senha" required>
+
+            <button type="submit">Cadastrar</button>
+
+            <a href="{{ url_for('pagina_login') }}">Voltar para login</a>
+        </div>
+    </main>
+</body>
+</html>

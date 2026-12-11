@@ -24,17 +24,19 @@
 
             <h2>Faça seu cadastro!</h2>
 
-            <label>Nome completo</label>
-            <input id="nome" type="text" name="nome" required>
+            <form method="POST" action="{{ url_for('cadastrar') }}">
+                <label>Nome completo</label>
+                <input id="nome" type="text" name="nome" required>
 
-            <label>E-mail</label>
-            <input id="email" type="email" name="email" required>
+                <label>E-mail</label>
+                <input id="email" type="email" name="email" required>
 
-            <label>Senha</label>
-            <input id="senha" type="password" name="senha" required>
+                <label>Senha</label>
+                <input id="senha" type="password" name="senha" required>
 
-            <button type="submit">Cadastrar</button>
-
+                <button class="entrar" type="submit">Cadastrar</button>
+            </form>
+        
             <a href="{{ url_for('pagina_login') }}">Voltar para login</a>
         </div>
     </main>

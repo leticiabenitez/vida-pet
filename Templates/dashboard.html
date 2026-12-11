@@ -7,7 +7,7 @@
 </head>
 <body>
     <aside class="menu-lateral">
-        <img src="static/uploads/logo-verde.png" alt="Logo"/>
+        <img src="{{ url_for('static', filename='uploads/logo-branca.png') }}" alt="Logo"/>
         
         <nav class="navegacao">
             <a class="pagina-ativa" href="{{ url_for('dashboard') }}">
@@ -31,7 +31,7 @@
             </a>
 
             <a class="sair-perfil" href="{{ url_for('logout') }}">
-                <img src="{{ url-for('static', filename='uploads/icone-sair.png') }}" alt="Icone sair"/>
+                <img src="{{ url_for('static', filename='uploads/icone-sair.png') }}" alt="Icone sair"/>
                 <p>Sair</p>
             </a>
         </nav>

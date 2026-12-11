@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutores - Vida Pet</title>
+</head>
+<body>
+    <aside class="menu-lateral">
+        <img src="{{ url_for('static', filename='uploads/log-branca.png') }}" alt="Logo"/>
+
+        <nav class="navegacao">
+            <a href="{{ url_for('dashboard') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-inicio.png') }}" alt="Icone casa"/>
+                <p>Início</p>
+            </a>
+
+            <a class="pagina-ativa" href="{{ url_for('tutores') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-tutores.png') }}" alt="Icone pessoas"/>
+                <p>Tutores</p>
+            </a>
+
+            <a href="{{ url_for('pets') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-pet.png') }}" alt="Icone pata"/>
+                <p>Pets</p>
+            </a>
+
+            <a href="{{ url_for('agendamentos') }}">
+                <img sr="{{ url_for('static', filename='uploads/icone-agendamentos.png') }}" alt="Icone calendario"/>
+                <p>Agendamentos</p>
+            </a>
+
+            <a class="sair-perfil" href="{{ url_for('logout') }}">
+                <img src="{{ url_for('static', filename='uploads/icone-sair.png') }}" alt="Icone sair"/>
+                <p>Sair</p>
+            </a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <img src="{{ url_for('static', filename='uploads/icone-perfil.png') }}" alt="Icone perfil"/>
+            <a href="{{ url_for('perfil') }}">
+                <strong>{{ usuario[0].split()[:2] | join(' ') }}</strong>
+            </a>
+        </header>
+
+        <div class="saudacao-botoes">
+            <h3>Tutores</h3>
+            <a class="botoes-dash" href="{{ url_for('cadastrar_tutor') }}">+  Cadastrar Tutor</a>
+        </div>
+
+        <form method="GET" action="{{ url_for('tutores') }}" class="pesquisa">
+            <span>&#128269;</span>
+            <input type="text" name="pesquisa" placeholder="Pesquisar por nome ou CPF..." value="{{ request.args.get('pesquisa', '') }}">
+        </form>
+
+        <div class="tabela">
+            <table class="tabela-tutores">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for tutor in tutores %}
+                    <tr>
+                        <td>{{ tutor[1] }}</td>
+                        <td>{{ tutor[2] }}</td>
+                        <td>{{ tutor[3] }}</td>
+                        <td>{{ tutor[4] }}</td>
+                        <td class="acoes">
+                            <a href="{{ url_for('editar_tutor', id=tutor[0]) }}">
+                                <img src="{{ url_for('static', filename='uploads/icone-editar.png') }}"/>
+                            </a>
+
+                            <a href="{{ url_for('ver_tutor', id=tutor[0]) }}">
+                                <img src="{{ url_for('static', filename='uploads/icone-ver.png') }}"/>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

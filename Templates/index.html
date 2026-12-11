@@ -22,14 +22,16 @@
 
             <h2>Bem-vindo de volta!</h2>
 
-            <label>E-mail</label>
-            <input id="email" type="email" name="login" required>
+            <form method="POST" action="{{ url_for('logar') }}">
+                <label>E-mail</label>
+                <input id="email" type="email" name="login" required>
             
-            <label>Senha</label>
-            <input id="senha" type="password" name="senha" required>
+                <label>Senha</label>
+                <input id="senha" type="password" name="senha" required>
             
-            <button class="entrar" type="submit">Iniciar Sessão</button>
-            
+                <button class="entrar" type="submit">Iniciar Sessão</button>
+            </form>
+
             <p>Não tem conta? <a href="{{ url_for('pagina_cadastro') }}" >Cadastre-se</a></p>
         </div>
 
